@@ -23,7 +23,7 @@
 
 1. Клонируйте репозиторий:
    ```bash
-   git clone https://github.com/your-username/movie-search-app.git
+   git clone https://github.com/nedzelskiyserg/movie-search-app.git
    cd movie-search-app
    ```
 
