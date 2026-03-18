@@ -233,7 +233,7 @@ body {
     font-size: 0.95rem;
 }
 
-/* Стилизация радио-кнопок Materialize под тёмную тему */
+/* Стилизация радио-кнопок Materialize под темную тему */
 [type="radio"]:checked + span::before,
 [type="radio"]:checked + span::after {
     border-color: var(--accent) !important;

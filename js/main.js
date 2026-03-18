@@ -1,5 +1,5 @@
 /**
- * Movie Search — веб-сервис поиска фильмов
+ * Movie Search - веб-сервис поиска фильмов
  * Использует OMDb API (https://www.omdbapi.com/)
  *
  * Автор: Недзельский Сергей Васильевич, группа ТКБО-05-23
@@ -31,7 +31,7 @@ let lastQuery = '';
 // Инициализация при загрузке страницы
 // ===========================
 document.addEventListener('DOMContentLoaded', () => {
-    // Запрос по умолчанию — показываем популярные фильмы
+    // Запрос по умолчанию - показываем популярные фильмы
     searchInput.value = 'matrix';
     lastQuery = 'matrix';
     searchMovies('matrix');
@@ -75,7 +75,7 @@ function handleSearch() {
 
 /**
  * Получение текущего выбранного типа фильтра
- * @returns {string} — значение фильтра ("", "movie", "series")
+ * @returns {string} - значение фильтра ("", "movie", "series")
  */
 function getSelectedType() {
     const checked = document.querySelector('input[name="type-filter"]:checked');
@@ -84,7 +84,7 @@ function getSelectedType() {
 
 /**
  * Выполняет запрос к OMDb API и отображает результаты
- * @param {string} query — поисковый запрос
+ * @param {string} query - поисковый запрос
  */
 async function searchMovies(query) {
     // Показываем прелоадер, скрываем ошибку и очищаем карточки
@@ -143,7 +143,7 @@ async function searchMovies(query) {
 
 /**
  * Отрисовывает карточки фильмов в сетке
- * @param {Array} movies — массив объектов фильмов из OMDb
+ * @param {Array} movies - массив объектов фильмов из OMDb
  */
 function renderMovies(movies) {
     movies.forEach((movie, index) => {
@@ -153,10 +153,10 @@ function renderMovies(movies) {
 }
 
 /**
- * Создаёт HTML-элемент карточки фильма
- * @param {Object} movie — объект фильма { Title, Year, imdbID, Type, Poster }
- * @param {number} index — порядковый номер для задержки анимации
- * @returns {HTMLElement} — DOM-элемент карточки
+ * Создает HTML-элемент карточки фильма
+ * @param {Object} movie - объект фильма { Title, Year, imdbID, Type, Poster }
+ * @param {number} index - порядковый номер для задержки анимации
+ * @returns {HTMLElement} - DOM-элемент карточки
  */
 function createMovieCard(movie, index) {
     const card = document.createElement('div');
@@ -186,7 +186,7 @@ function createMovieCard(movie, index) {
         </div>
     `;
 
-    // Если есть постер — подгружаем, при ошибке остаётся заглушка
+    // Если есть постер - подгружаем, при ошибке остается заглушка
     if (movie.Poster && movie.Poster !== 'N/A') {
         const wrapper = card.querySelector('.movie-poster-wrapper');
         const placeholder = wrapper.querySelector('.poster-placeholder');
@@ -212,7 +212,7 @@ function createMovieCard(movie, index) {
 
 /**
  * Возвращает CSS-класс для бейджа типа контента
- * @param {string} type — тип из OMDb ("movie", "series", "game")
+ * @param {string} type - тип из OMDb ("movie", "series", "game")
  * @returns {string}
  */
 function getTypeClass(type) {
@@ -226,7 +226,7 @@ function getTypeClass(type) {
 
 /**
  * Возвращает читаемое название типа
- * @param {string} type — тип из OMDb
+ * @param {string} type - тип из OMDb
  * @returns {string}
  */
 function getTypeLabel(type) {
@@ -259,7 +259,7 @@ function clearMovies() {
 
 /**
  * Показать сообщение об ошибке
- * @param {string} message — текст сообщения
+ * @param {string} message - текст сообщения
  */
 function showError(message) {
     errorText.textContent = message;
